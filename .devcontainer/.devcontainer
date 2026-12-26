@@ -1,0 +1,17 @@
+{
+  "name": "VirtuMigrate",
+  "image": "mcr.microsoft.com/devcontainers/dotnet:10.0",
+  "features": {
+    "ghcr.io/devcontainers/features/azure-cli:1": {},
+    "ghcr.io/devcontainers/features/github-cli:1": {}
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "ms-dotnettools.csdevkit",
+        "Azurite.azurite",
+        "ms-azure-devops.azure-pipelines"
+      ]
+    }
+  }
+}
