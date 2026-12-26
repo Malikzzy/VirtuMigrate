@@ -1,0 +1,23 @@
+trigger:
+  - main
+
+pr:
+  - main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - task: UseDotNet@2
+    inputs:
+      packageType: 'sdk'
+      version: '10.0.x'
+
+  - script: dotnet restore
+    displayName: 'Restore dependencies'
+
+  - script: dotnet build --no-restore
+    displayName: 'Build solution'
+
+  - script: dotnet test --no-build
+    displayName: 'Run unit tests'
