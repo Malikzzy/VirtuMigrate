@@ -1,0 +1,12 @@
+version: 2
+
+updates:
+  - package-ecosystem: "nuget"
+    directory: "/src/VirtuMigrate.Core"
+    schedule:
+      interval: "weekly"
+
+  - package-ecosystem: "nuget"
+    directory: "/tests/VirtuMigrate.Core.Tests"
+    schedule:
+      interval: "weekly"
