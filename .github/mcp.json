@@ -1,0 +1,16 @@
+{
+  "mcpServers": {
+    "azure-devops": {
+      "type": "local",
+      "command": "bash",
+      "args": [
+        "-c",
+        "test -n \"$AZURE_DEVOPS_PAT\" || exit 1; export PERSONAL_ACCESS_TOKEN=$(printf 'mcp:%s' \"$AZURE_DEVOPS_PAT\" | base64 -w0); exec npx -y @azure-devops/mcp malikrubio --authentication pat"
+      ],
+      "env": {
+        "AZURE_DEVOPS_PAT": "${AZURE_DEVOPS_PAT}"
+      },
+      "tools": ["*"]
+    }
+  }
+}
