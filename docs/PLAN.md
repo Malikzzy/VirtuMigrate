@@ -75,18 +75,18 @@ Each agent is a file in `.github/agents/`. The shared rules are in `AGENTS.md`.
 | `coder` | Feature Dev and DevOps | GPT | Builds one task with tests, opens a pull request |
 | `reviewer` | Code review and QA | Claude | Checks the pull request against the task |
 
-Malik approves plans and spending, and is the only one who merges.
+The maintainer approves plans and spending, and is the only one who merges.
 
 ```mermaid
 flowchart LR
-  M[Malik] --> O[orchestrator]
+  M[Maintainer] --> O[orchestrator]
   O --> P[planner]
   O --> D[designer]
   O --> C[coder]
   C --> R[reviewer]
   D --> R
   R -- problems --> O
-  R -- ready --> G{Malik merges}
+  R -- ready --> G{Maintainer merges}
 ```
 
 **Where to run them**
@@ -101,7 +101,7 @@ flowchart LR
 - One task, one branch, one pull request.
 - After two failed attempts, the task goes back to the planner.
 - Agents share work through issues and pull requests, not pasted chat.
-- Malik merges only what he can explain.
+- Nothing merges without a passing build and maintainer approval.
 
 **Plan and cost**
 
@@ -113,19 +113,19 @@ flowchart LR
 
 | Task | What | Owner | Needs | Done when |
 |---|---|---|---|---|
-| T-01 | Codespace and starter solution | Malik | - | `dotnet test` runs in the browser |
-| T-02 | Link the Azure DevOps project to the GitHub repository | Malik | - | A commit with `AB#<id>` shows on its work item |
-| T-03 | Azure Pipeline for pull requests, GitHub security scans on | Malik | T-01, T-02 | A failing test blocks the merge |
-| T-04 | Test Google and Microsoft 365 accounts with messy sample data | Malik | - | Every name in section 9 exists in Google |
-| T-05 | `NameCleaner` | Malik, by hand | T-01 | Rows 1 to 12 pass |
-| T-06 | `DuplicateResolver` | Malik, by hand | T-05 | Rows 13 and 14 pass |
-| T-07 | Screens: New project, Scan, Issues, Report | `designer` | - | Malik approves the design |
+| T-01 | Codespace and starter solution | Maintainer | - | `dotnet test` runs in the browser |
+| T-02 | Link the Azure DevOps project to the GitHub repository | Maintainer | - | A commit with `AB#<id>` shows on its work item |
+| T-03 | Azure Pipeline for pull requests, GitHub security scans on | Maintainer | T-01, T-02 | A failing test blocks the merge |
+| T-04 | Test Google and Microsoft 365 accounts with messy sample data | Maintainer | - | Every name in section 9 exists in Google |
+| T-05 | `NameCleaner` | Maintainer | T-01 | Rows 1 to 12 pass |
+| T-06 | `DuplicateResolver` | Maintainer | T-05 | Rows 13 and 14 pass |
+| T-07 | Screens: New project, Scan, Issues, Report | `designer` | - | The maintainer approves the design |
 | T-08 | `IMigrationLog` with Table Storage | `coder` | T-01 | 1,000 items save and reload |
 | T-09 | Read-only Google Drive scanner | `coder` | T-01, T-04 | Lists every lab file |
 | T-10 | Pre-check: scan, apply rules, save issues | `coder` | T-06, T-08, T-09 | Finds every planted problem |
 | T-11 | Blazor pages from the design | `coder` | T-07, T-10 | Scan, edit and bulk approve work |
-| T-12 | Azure budget, resources and deploy pipeline | `coder`, Malik approves | T-03, T-11 | Merging to `main` updates the live site, which requires sign-in |
-| T-13 | Demo to the team | Malik | T-12 | Feedback is in Boards |
+| T-12 | Azure budget, resources and deploy pipeline | `coder`, maintainer approves | T-03, T-11 | Merging to `main` updates the live site, which requires sign-in |
+| T-13 | Demo to the team | Maintainer | T-12 | Feedback is in Boards |
 
 ## 7. Tasks after the demo
 
@@ -145,21 +145,21 @@ The planner refines these when each phase starts.
 | T-23 | Run the mail copy twice | `reviewer` | T-21 | The second run adds no duplicates |
 | T-24 | Client report: moved, renamed, skipped, failed | `coder` | T-20, T-21 | The report matches the migration log |
 | T-25 | Security review before real client data | `reviewer` | T-24 | Problems are listed, worst first |
-| T-26 | Production deploy with an approval step | `coder`, Malik approves | T-12, T-25 | Nothing reaches production without approval |
-| T-27 | Pilot with one small migration | Malik | T-26 | The report is clean |
+| T-26 | Production deploy with an approval step | `coder`, maintainer approves | T-12, T-25 | Nothing reaches production without approval |
+| T-27 | Pilot with one small migration | Maintainer | T-26 | The report is clean |
 
 ## 8. Phases
 
-| Phase | Builds | Done when | Learn |
-|---|---|---|---|
-| 0. Lab | T-01 to T-04 | Pipeline is green | Solutions, projects, NuGet, YAML pipelines |
-| 1. Name rules | T-05, T-06 | All 14 rows pass | Classes, records, interfaces, collections, LINQ, xUnit |
-| 2. Pre-check | T-07 to T-13 | Team demo done | async/await, dependency injection, Blazor, service accounts |
-| 3. Resolver agent | T-14, T-15 | Suggestions can be approved on the Issues page | Agents, tool calling, human approval, evaluation |
-| 4. OneDrive | T-16 to T-18 | Stop and restart it, and every file is there exactly once | Streams, background services, retries |
-| 5. SharePoint | T-19, T-20 | Two drives land in two libraries | Graph sites and libraries |
-| 6. Gmail | T-21 to T-23 | Dates, read status, folders and attachments are right, with no duplicates on a second run | MIME, IMAP, OAuth |
-| 7. Hand over | T-24 to T-27, then SQL and MCP by the team | One clean pilot | Pipeline approvals, managed identity |
+| Phase | Builds | Done when |
+|---|---|---|
+| 0. Lab | T-01 to T-04 | Pipeline is green |
+| 1. Name rules | T-05, T-06 | All 14 rows pass |
+| 2. Pre-check | T-07 to T-13 | Team demo done |
+| 3. Resolver agent | T-14, T-15 | Suggestions can be approved on the Issues page |
+| 4. OneDrive | T-16 to T-18 | Stop and restart it, and every file is there exactly once |
+| 5. SharePoint | T-19, T-20 | Two drives land in two libraries |
+| 6. Gmail | T-21 to T-23 | Dates, read status, folders and attachments are right, with no duplicates on a second run |
+| 7. Hand over | T-24 to T-27, then SQL and MCP by the team | One clean pilot |
 
 **Technical notes**
 
@@ -196,14 +196,10 @@ The Codespace and starter solution already work (T-01).
 2. Open Copilot chat in the Codespace. Choose **Copilot** as the session target, then `orchestrator` in the agent list.
 3. Test it without changing anything: "Tell me what is done and what is next. Do not create or change anything."
 4. **Link Azure DevOps (T-02).** Open **Project settings > GitHub connections** in the DevOps project. Keep only VirtuMigrate selected. Load the work items with **Boards > Queries > Import work items**.
-5. **Start T-05 by hand.** Write a test for row 2, watch it fail, then make it pass.
+5. **Start T-05.** Write a test for row 2, watch it fail, then make it pass.
 
 **Codespace habits**
 
 - Commit and push before you switch computers.
 - Stop the Codespace when you finish, because running time uses up your monthly hours.
 - Keep the Google key in [Codespaces secrets](https://docs.github.com/en/codespaces/managing-your-codespaces/managing-your-account-specific-secrets-for-github-codespaces), never in the repository.
-
-## 11. Learning with ChatGPT
-
-> Read this plan. I know Python and I'm new to C#. Teach me one task at a time, starting with T-05: what each thing is, why this project uses it, and the Python equivalent. For T-05 and T-06 give hints, not the solution.
